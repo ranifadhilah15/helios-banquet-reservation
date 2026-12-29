@@ -1,0 +1,121 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --color-helios-canvas: #0B0B0C;
+    --color-helios-surface: #121214;
+    --color-helios-elevated: #1A1A1E;
+
+    --color-gold-50: #FAF5E8;
+    --color-gold-100: #F5E8C7;
+    --color-gold-200: #F5D77F;
+    --color-gold-300: #E5C158;
+    --color-gold-400: #D4AF37;
+    --color-gold-500: #C5A059;
+    --color-gold-600: #997A2E;
+    --color-gold-700: #7A5F1C;
+    --color-gold-800: #4E3C0F;
+    --color-gold-900: #2D2307;
+
+    --color-status-available: #10B981;
+    --color-status-booked: #EF4444;
+    --color-status-blocked: #71717A;
+    --color-status-hold: #F59E0B;
+
+    --font-serif: 'Cinzel', serif;
+    --font-display: 'Syncopate', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Custom Helios Luxury Utilities */
+@layer utilities {
+    .tracking-ultra-wide {
+        letter-spacing: 0.35em;
+    }
+
+    .tracking-luxury {
+        letter-spacing: 0.2em;
+    }
+
+    .gold-gradient {
+        background: linear-gradient(135deg, #F5D77F 0%, #D4AF37 50%, #997A2E 100%);
+    }
+
+    .gold-gradient-hover {
+        background: linear-gradient(135deg, #FFF0B8 0%, #E5C158 50%, #B8923A 100%);
+    }
+
+    .gold-text-gradient {
+        background: linear-gradient(135deg, #FFF0B8 0%, #D4AF37 50%, #C5A059 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .card-glass {
+        background: linear-gradient(180deg, rgba(26, 26, 30, 0.75) 0%, rgba(18, 18, 20, 0.85) 100%);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .card-glass-hover {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-glass-hover:hover {
+        border-color: rgba(212, 175, 55, 0.45);
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.18);
+        transform: translateY(-4px);
+    }
+
+    .gold-glow {
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+    }
+
+    .gold-glow-lg {
+        box-shadow: 0 0 45px rgba(212, 175, 55, 0.4);
+    }
+
+    .gold-border-glow {
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.3), inset 0 0 15px rgba(212, 175, 55, 0.1);
+    }
+}
+
+/* Animations */
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(200%); }
+}
+
+.animate-shimmer {
+    position: relative;
+    overflow: hidden;
+}
+.animate-shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    animation: shimmer 3.5s infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0B0B0C;
+}
+::-webkit-scrollbar-thumb {
+    background: #2D2307;
+    border-radius: 4px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #D4AF37;
+}
